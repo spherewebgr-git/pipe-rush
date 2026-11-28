@@ -1,0 +1,94 @@
+/* Pipe Rush clay skin: matches the approved mockup (design/target-mockup.png). */
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  --sky1:#45b3ad;--sky2:#1f7474;--cream:#f8ebcd;--cream2:#ecd6a8;--rim:#c88a45;--rim2:#9c5f2a;
+  --teal:#137266;--teal2:#0d5a50;--red:#e5574a;--red2:#b33a30;--soil:#8a4b2b;--soil2:#5e301b;
+  --ink:#3b2416;--ink-soft:#7a5a40;
+}
+body{background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,#174f50);color:var(--ink);font-family:Fredoka,system-ui,sans-serif}
+main{width:min(100%,480px);gap:10px;padding-top:max(12px,env(safe-area-inset-top))}
+
+/* Header: logo, house pill, pause button */
+.top{position:relative;flex-direction:column;align-items:center;gap:6px;padding-top:4px}
+.top .eyebrow,#sound{display:none}
+.logo{font-family:Fredoka,system-ui,sans-serif;font-style:normal;font-weight:700;font-size:44px;letter-spacing:0;color:#fff4dc;
+  text-shadow:0 2px 0 #c58b4c,0 4px 0 #8f5a2b,0 7px 10px #0004;line-height:1}
+.logo span{color:#fff4dc;text-shadow:inherit;margin-left:.22em}
+.logo-pipe{display:block;width:150px;height:12px;margin:2px auto 0;border-radius:8px;
+  background:linear-gradient(90deg,#d9a133,#f7d36a 35%,#d39a2e 70%,#e8584a 71%,#e8584a 82%,#f2d8a6 83%);box-shadow:0 3px 0 #8f5a2b}
+.house-pill{font-weight:600;font-size:19px;color:var(--teal);background:var(--cream);border:3px solid var(--rim);
+  border-radius:999px;padding:4px 26px;box-shadow:0 3px 0 var(--rim2),0 6px 10px #0003}
+.round-btn{position:absolute;right:2px;top:6px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a74,var(--red) 55%,var(--red2));
+  border:3px solid #f6b2a2;box-shadow:0 4px 0 #8a2a22,0 8px 12px #0004;display:grid;place-items:center;color:#fff3e6}
+.round-btn svg{width:26px;height:26px}
+.round-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a2a22}
+
+/* Stats as cream chips */
+.stat{background:var(--cream);border:2px solid var(--rim);box-shadow:0 3px 0 var(--rim2);border-radius:14px;padding:6px 8px}
+.stat small{color:var(--ink-soft);font-weight:600;letter-spacing:.04em}
+.stat strong{color:var(--teal);text-shadow:none;font-weight:700}
+.stat:nth-child(2) strong{color:#b4741a}.stat:nth-child(3) strong{color:var(--teal)}
+
+/* Board: house scene above the soil */
+.board{border:4px solid var(--rim);border-radius:24px;background:var(--soil2);box-shadow:0 5px 0 var(--rim2),0 16px 30px #0004;overflow:hidden}
+.scene{height:210px;border-radius:20px 20px 0 0;border-bottom:0;box-shadow:none;
+  background:linear-gradient(180deg,#5cc1b6 0%,#3a9f98 60%,#7cbf3a 60.5%,#6aa92f 100%) !important}
+.scene:after,.scene:before{display:none}
+.scene .house{position:absolute;left:50%;bottom:-6px;height:118%;max-width:96%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 6px 6px #0003);pointer-events:none}
+.scene .tree{position:absolute;bottom:18px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8fd257,#4c9a2e 70%);box-shadow:-30px 18px 0 -8px #5aab33,26px 22px 0 -10px #63b23a}
+.scene .tree.l{left:-20px}.scene .tree.r{right:-20px}
+.mission{display:none}
+canvas{background:var(--soil)}
+
+/* Pipes X/Y pill with key */
+.pipes-pill{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto;min-width:230px;background:var(--cream);
+  border:3px solid #d99a3b;border-radius:999px;padding:8px 22px;box-shadow:0 4px 0 var(--rim2),0 8px 14px #0003}
+.pipes-pill b{font-weight:700;font-size:26px;color:var(--teal)}
+.pipes-pill i{width:2px;height:28px;background:#d6b98a;border-radius:2px}
+.pipes-pill img{height:30px;transition:filter .3s,transform .3s}
+.pipes-pill img.locked{filter:grayscale(.7) brightness(.85)}
+.pipes-pill img.open{transform:rotate(-20deg) scale(1.08)}
+.footerlabel,.waterbar,.legend{display:none}
+
+/* Status, fossil bar, museum, footer */
+.status,.fossilbar{background:var(--cream);border:2px solid var(--rim);box-shadow:0 3px 0 var(--rim2);color:var(--ink)}
+.msg{font-weight:700;color:var(--teal);font-size:13px}.sub{color:var(--ink-soft);font-size:11px}
+.signal{background:var(--teal);box-shadow:none}
+.status.flood{background:#d9f3f4;border-color:#3fb6c6}.status.flood .signal{background:#2a9fc4}
+.fossilbar strong,.fossilbar .count{color:#8a5326}.fossilbar small{color:var(--ink-soft)}
+.fossilbar.found{background:#fff3c9;border-color:#e0a84a}
+.museum-progress{color:#fff6e3}.museum-progress strong{color:#fff}
+.bottom{color:#d9f1ee}.reset{color:#fff3dc}
+
+/* Dialogs: cream cards like the Settings mockup */
+.overlay{top:210px;background:#1a4f4bcc}
+.panel,.fossil-popover,.settings-card{background:linear-gradient(#fff6e1,var(--cream));border:4px solid #fff9ec;outline:3px solid var(--rim);
+  border-radius:28px;box-shadow:0 6px 0 var(--rim2),0 18px 36px #0006;color:var(--ink)}
+.panel h1,.settings-card h2,.fossil-popover h2{font-family:Fredoka,system-ui,sans-serif;color:var(--teal);font-weight:700;letter-spacing:0}
+.panel p,.fossil-popover p{color:var(--ink-soft)}
+.primary{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:20px;color:#fff4dc;background:linear-gradient(#21907f,var(--teal));
+  border:0;border-radius:999px;box-shadow:0 5px 0 var(--teal2),0 8px 12px #0003;padding:12px}
+.primary:active{box-shadow:0 2px 0 var(--teal2)}
+.danger{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:18px;color:#fff4ea;background:linear-gradient(#f07a6a,var(--red));
+  border-radius:999px;box-shadow:0 4px 0 var(--red2);padding:8px 34px}
+.ghost{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:16px;color:var(--teal);background:transparent;padding:8px 18px;text-decoration:underline}
+
+/* Settings */
+.settings{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#0b2e2cb3;padding:20px}
+.settings[hidden]{display:none}
+.settings-card{width:min(330px,100%);padding:22px 24px 20px;text-align:center}
+.settings-card h2{font-size:34px;margin:0 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:2px solid #e4cfa3;font-weight:600;font-size:21px}
+.toggle{width:86px;height:38px;border-radius:999px;background:#b9a88d;position:relative;box-shadow:inset 0 2px 3px #0003;color:#fff;font-weight:700;font-size:15px;text-align:left;padding-left:14px}
+.toggle[aria-checked=true]{background:linear-gradient(#21907f,var(--teal));}
+.toggle:after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff8ea;box-shadow:0 2px 3px #0004;transition:left .18s}
+.toggle[aria-checked=true]:after{left:52px}
+.toggle[aria-checked=false]{text-align:right;padding-right:12px}
+.settings-card .primary{margin-top:18px}
+.settings-card .danger{margin-top:12px}
+.confirm p{color:var(--ink-soft);font-size:15px;line-height:1.45;margin:6px 0 4px}
+@media (prefers-reduced-motion:reduce){.toggle:after{transition:none}}
+@media(max-height:740px){.scene{height:180px}.overlay{top:180px}.logo{font-size:38px}.round-btn{width:48px;height:48px}}

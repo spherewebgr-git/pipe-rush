@@ -12,18 +12,19 @@
   var App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (!App) return;
 
-  // Android Back: never leave the game by accident.
-  // During a level it clears the planned route; a second press within 2 s exits.
-  // TODO: open Settings during play once the Settings menu exists (design doc, section Δ).
+  // Android Back: in a level it opens Settings (pause); inside Settings it goes back / resumes.
+  // Elsewhere a second press within 2 s exits. The ammonite window ignores it (Collect is the only way out).
   var lastBack = 0;
   App.addListener('backButton', function () {
+    try {
+      if (window.PR && PR.confirmOpen()) { PR.backFromConfirm(); return; }
+      if (window.PR && PR.settingsOpen()) { PR.closeSettings(); return; }
+      if (typeof mode !== 'undefined' && mode === 'fossil') return;
+      if (typeof mode !== 'undefined' && mode === 'play' && window.PR) { PR.openSettings(); return; }
+    } catch (e) {}
     var now = Date.now();
-    if (typeof mode !== 'undefined' && mode === 'fossil') return; // Collect is the only way out
     if (now - lastBack < 2000) { App.exitApp(); return; }
     lastBack = now;
-    try {
-      if (typeof queue !== 'undefined') queue = [];
-      if (typeof setStatus === 'function') setStatus('Press Back again to exit', 'Your museum collection is saved.');
-    } catch (e) {}
+    try { if (typeof setStatus === 'function') setStatus('Press Back again to exit', 'Your museum collection is saved.'); } catch (e) {}
   });
 })();
