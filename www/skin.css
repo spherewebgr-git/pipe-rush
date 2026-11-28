@@ -92,3 +92,17 @@ canvas{background:var(--soil)}
 .confirm p{color:var(--ink-soft);font-size:15px;line-height:1.45;margin:6px 0 4px}
 @media (prefers-reduced-motion:reduce){.toggle:after{transition:none}}
 @media(max-height:740px){.scene{height:180px}.overlay{top:180px}.logo{font-size:38px}.round-btn{width:48px;height:48px}}
+
+/* Scene HUD chips (replace the stats row) */
+.chip{position:absolute;top:10px;display:flex;align-items:center;gap:6px;background:#f8ebcdee;border:2px solid var(--rim);border-radius:999px;padding:3px 10px 3px 5px;box-shadow:0 3px 0 var(--rim2);font-weight:700;color:var(--teal);font-size:17px;z-index:1}
+.chip.coins{left:10px}.chip.leaks{right:10px;padding:5px 10px}.chip.bones{left:10px;top:48px}
+.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a6,#f2b632 55%,#b97412);box-shadow:inset 0 -2px 0 #9a5e0e}
+.chip.bones img{width:24px;height:24px}
+.drops{display:flex;gap:4px}
+.drops i{width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d8cdb8;transform:rotate(45deg);border-radius:0 50% 50% 50%;box-shadow:inset 0 -2px 0 #0001}
+.drops i.on{background:radial-gradient(circle at 40% 35%,#bff2ff,#3fb6d8 60%,#1f86b0)}
+.fossil-icon{width:36px;height:36px;flex:none}
+.stats[hidden]{display:none}
+.panel .symbol{font-size:40px}
+.panel h1{font-size:32px;text-transform:none}
+.primary{text-transform:none}

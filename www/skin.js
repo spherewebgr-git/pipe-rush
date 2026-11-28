@@ -151,6 +151,33 @@
   pipesPill.innerHTML = '<b id="pipesCount">Pipes 0/0</b><i aria-hidden="true"></i><img id="pillKey" src="assets/key.png" alt="Exit locked" class="locked">';
   document.querySelector('.board').after(pipesPill);
 
+
+  // ---------- copy: sentence case, no shouting, no "WORD — fragment" ----------
+  const tidy = str => {
+    if (typeof str !== 'string') return str;
+    let t = str.replace(/\s+—\s+/g, ': ').replace('glowing gray pipe', 'glowing pipe');
+    if (t === t.toUpperCase() && /[A-Z]/.test(t)) t = t.charAt(0) + t.slice(1).toLowerCase().replace(/t-rex/g, 'T-Rex');
+    return t;
+  };
+  const _setStatus = setStatus;
+  setStatus = (m, sub) => _setStatus(tidy(m), tidy(sub));
+  const _show = show;
+  show = (sym, title, desc, btn, action) => _show(sym, tidy(title), desc, tidy(btn), action);
+  $('heading').textContent = 'First descent';
+  $('start').textContent = 'Start digging';
+
+  // ---------- scene HUD: coins, leaks as drops, museum bones ----------
+  document.querySelector('.stats').hidden = true;
+  scene.insertAdjacentHTML('beforeend', `
+    <div class="chip coins" aria-label="Coins this run"><span class="coin" aria-hidden="true"></span><b id="chipCoins">0</b></div>
+    <div class="chip leaks" aria-label="Leaks"><span class="drops" id="chipDrops"><i></i><i></i><i></i></span></div>
+    <div class="chip bones" aria-label="Museum pieces"><img src="assets/ammonite.png" alt=""><b id="chipBones">0/7</b></div>`);
+  // fossil bar: ammonite art instead of the line drawing
+  const fsvg = document.querySelector('.fossilbar svg');
+  if (fsvg) fsvg.outerHTML = '<img class="fossil-icon" src="assets/ammonite.png" alt="">';
+  document.querySelector('.bottom span').textContent = 'Drag a route, then let go to move.';
+  $('reset').textContent = 'Restart house';
+
   let totalPipes = 0;
   const _build = build;
   build = function () {
@@ -166,6 +193,10 @@
     _hud();
     const left = board.flat().filter(t => t.kind === 'pipe').length;
     $('pipesCount').textContent = `Pipes ${Math.max(0, totalPipes - left)}/${totalPipes}`;
+    $('chipCoins').textContent = coins - baseCoins;
+    $('chipBones').textContent = museumPieces.size + '/7';
+    [...$('chipDrops').children].forEach((d, i) => d.classList.toggle('on', i < Math.min(3, leakCount)));
+    $('chipDrops').parentElement.setAttribute('aria-label', 'Leaks ' + Math.min(3, leakCount) + ' of 3');
     const k = $('pillKey'); k.className = key ? 'open' : 'locked'; k.alt = key ? 'Exit unlocked' : 'Exit locked';
   };
 
