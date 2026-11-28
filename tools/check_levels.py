@@ -59,9 +59,40 @@ def check(lv):
                 if p not in reach: out.append(f"{name} στο {p} δεν είναι προσβάσιμο")
         miss = [(x, y) for y in range(R) for x in range(C) if g[y][x] in PIPES and (x, y) not in reach]
         if miss: out.append(f"Full Sweep αδύνατο: απρόσιτοι σωλήνες {miss}")
+    for field in ('win', 'sweep'):
+        if lv.get(field): out += check_path(g, lv[field], field, S, H)
     leaks = len(find('L'))
     info = f"σωλήνες {n}, διαρροές {leaks}" + (" (πλημμύρα δυνατή)" if leaks >= 3 else "")
     return out, info
+
+def check_path(g, text, field, S, H):
+    errs = []
+    try: cells = [tuple(int(v) for v in c.split(',')) for c in text.split()]
+    except ValueError: return [f"{field}: δεν διαβάζεται (μορφή x,y x,y ...)"]
+    if not S or not H: return errs
+    if cells[0] != S[0]: errs.append(f"{field}: δεν ξεκινά από το S {S[0]}")
+    if cells[-1] != H[0]: errs.append(f"{field}: δεν τελειώνει στο H {H[0]}")
+    opened, key, leaks, flood_at = set(), False, 0, None
+    for i, (x, y) in enumerate(cells):
+        if not (0 <= x < C and 0 <= y < R): errs.append(f"{field}: βήμα {i} {x,y} εκτός πλέγματος"); break
+        if i and max(abs(x - cells[i-1][0]), abs(y - cells[i-1][1])) != 1:
+            errs.append(f"{field}: βήμα {i} {x,y} δεν είναι γειτονικό του {cells[i-1]}"); break
+        ch = g[y][x]
+        if ch == '#': errs.append(f"{field}: βήμα {i} {x,y} πέφτει σε τοίχο"); break
+        if ch == 'H' and not key and i == len(cells) - 1: errs.append(f"{field}: φτάνει στο H χωρίς κλειδί")
+        if ch in PIPES and (x, y) not in opened:
+            opened.add((x, y))
+            if ch == 'K': key = True
+            if ch == 'L':
+                leaks += 1
+                if leaks == 3: flood_at = i
+    if flood_at is not None:
+        errs_info = len(cells) - 1 - flood_at
+        print(f"   · {field}: η πλημμύρα ξεκινά στο βήμα {flood_at}, μένουν {errs_info} βήματα ως το H")
+    if field == 'sweep':
+        allp = {(x, y) for y in range(R) for x in range(C) if g[y][x] in PIPES}
+        if allp - opened: errs.append(f"sweep: δεν ανοίγει {sorted(allp - opened)}")
+    return errs
 
 if __name__ == '__main__':
     path = sys.argv[1] if len(sys.argv) > 1 else 'levels/levels.txt'
