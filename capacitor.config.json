@@ -1,0 +1,8 @@
+{
+  "appId": "gr.sphereweb.piperush",
+  "appName": "Pipe Rush",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#081216"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pipe Rush</string>
+    <string name="title_activity_main">Pipe Rush</string>
+    <string name="package_name">gr.sphereweb.piperush</string>
+    <string name="custom_url_scheme">gr.sphereweb.piperush</string>
+</resources>
